@@ -47,3 +47,30 @@
 .shot--system .bars span { grid-template-rows: 56px auto; }
 .stages__pin { position: relative; isolation: isolate; }
 .stages__pin::before { content: ""; position: absolute; z-index: -1; right: 0; top: 50%; width: 60%; aspect-ratio: 1; transform: translateY(-50%); background: radial-gradient(closest-side, var(--glow-soft), transparent); pointer-events: none; }
+.shot--wire { padding-bottom: calc(var(--space-xl) + 96px); }
+.shot--wire .note { right: var(--space-xl); bottom: var(--space-lg); }
+
+/* Seed card: brand kit column (app icons at three sizes, type scale). */
+.kit { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.kit__icons { display: flex; align-items: end; gap: var(--space-sm); }
+.kit__icons span { position: relative; width: 72px; aspect-ratio: 1; border-radius: 22%; background: var(--color-accent); overflow: hidden; }
+.kit__icons span:nth-child(2) { width: 52px; background: var(--color-ink); } .kit__icons span:nth-child(3) { width: 36px; background: var(--color-blue); }
+.kit__icons span::after { content: ""; position: absolute; inset: 22% 36% 36% 22%; border-radius: 50%; background: var(--color-paper-2); }
+.kit__scale { display: grid; justify-items: end; gap: var(--space-2xs); margin: 0; line-height: 1.1; }
+.kit__scale span:nth-child(1) { font-size: var(--text-2xl); font-weight: 500; } .kit__scale span:nth-child(2) { font-size: var(--text-lg); } .kit__scale span:nth-child(3) { font-size: var(--text-sm); color: var(--color-muted); }
+/* Seed and Series A shots animate when their stage becomes active. */
+.stage.is-active .kit__icons span, .stage.is-active .shot--brand .sw { animation: kit-pop 0.6s var(--ease-out) both; }
+.stage.is-active .kit__icons span:nth-child(2), .stage.is-active .shot--brand .sw:nth-child(2) { animation-delay: 0.1s; }
+.stage.is-active .kit__icons span:nth-child(3), .stage.is-active .shot--brand .sw:nth-child(3) { animation-delay: 0.2s; }
+.stage.is-active .shot--brand .sw:nth-child(4) { animation-delay: 0.3s; }
+.stage.is-active .shot--system .bars i { transform-origin: 50% 100%; animation: bar-rise 0.9s var(--ease-out) both; }
+.stage.is-active .shot--system .bars span:nth-child(2) i { animation-delay: 0.06s; } .stage.is-active .shot--system .bars span:nth-child(3) i { animation-delay: 0.12s; }
+.stage.is-active .shot--system .bars span:nth-child(4) i { animation-delay: 0.18s; } .stage.is-active .shot--system .bars span:nth-child(5) i { animation-delay: 0.24s; }
+.stage.is-active .shot--system .bars span:nth-child(6) i { animation-delay: 0.3s; } .stage.is-active .shot--system .bars span:nth-child(7) i { animation-delay: 0.36s; }
+@keyframes kit-pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes bar-rise { from { transform: scaleY(0); } }
+@media (max-width: 40rem) {
+  .shot--wire .note { left: 0; right: 0; width: max-content; max-width: calc(100% - 2 * var(--space-lg)); margin-inline: auto; }
+  .shot--brand { grid-template-columns: auto minmax(0, 1fr); }
+  .shot--brand .swatches { flex-wrap: wrap; }
+}

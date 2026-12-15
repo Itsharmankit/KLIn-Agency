@@ -22,3 +22,6 @@
 .float--swatch { right: 20%; top: 12%; display: flex; gap: var(--space-xs); }
 .reel-wrap { position: relative; isolation: isolate; }
 .reel-wrap::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -25%; background: radial-gradient(closest-side, var(--glow), transparent); pointer-events: none; }
+/* Hidden until the entrance timeline starts, so nothing shows, vanishes and comes back on load. */
+.js .hero__sub, .js .hero__actions, .js .floats { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .js .hero__sub, .js .hero__actions, .js .floats { visibility: visible; } }

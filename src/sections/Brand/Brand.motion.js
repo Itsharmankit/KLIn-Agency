@@ -5,10 +5,16 @@ import MotionScope from "../shared/MotionScope";
 
 function setup({ q }) {
   gsap.matchMedia().add(MQ.motion, () => {
-    // Brand tiles wipe up into view, once.
+    // Brand tiles wipe up into view, and back down when scrolled past upward.
     gsap.fromTo(q(".tile"), { clipPath: "inset(100% 0% 0% 0% round 20px)" }, {
       clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 1.2, stagger: 0.12, ease: "power4.inOut",
-      scrollTrigger: { trigger: q(".brand__grid")[0], start: "top 75%", once: true },
+      scrollTrigger: { trigger: q(".brand__grid")[0], start: "top 75%", toggleActions: "play none none reverse" },
+    });
+
+    // Business card tilts and lifts with scroll.
+    gsap.fromTo(q(".tile--card .card"), { rotation: -12, y: 40 }, {
+      rotation: 4, y: -10, ease: "none",
+      scrollTrigger: { trigger: q(".tile--card")[0], start: "top bottom", end: "bottom top", scrub: true },
     });
 
     // Logo in motion: letters spread apart and settle with scroll.

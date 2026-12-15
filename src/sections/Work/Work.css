@@ -60,3 +60,7 @@
   .pv-pellin__brand { padding-block: var(--space-xl); }
   .pv-pellin__invoice { margin: var(--space-md); }
 }
+/* The ETA card sits in the empty top-left so it clears the route. */
+.pv-norrow__eta { top: var(--space-lg); bottom: auto; }
+@media (max-width: 40rem) { .pv-norrow__eta { top: var(--space-md); left: var(--space-md); } }
+.pv-norrow__map { overflow: visible; }

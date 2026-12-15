@@ -15,7 +15,7 @@ export default function Brand() {
         <div className="brand__grid">
           <figure className="tile tile--logo"><Logo /><figcaption>Wordmark</figcaption></figure>
           <figure className="tile tile--poster"><p className="poster__line">Make it</p><p className="poster__line poster__line--accent">move.</p><figcaption>Poster</figcaption></figure>
-          <figure className="tile tile--card"><div className="card"><Logo /><p>Branding, motion and web</p><p className="measured">{site.email}</p></div><figcaption>Business card</figcaption></figure>
+          <figure className="tile tile--card"><div className="card"><Logo /><p>Branding, motion, web and automation</p><p className="measured">{site.email}</p></div><figcaption>Business card</figcaption></figure>
           <figure className="tile tile--motion"><Logo className="logo--spread" /><figcaption>Logo in motion: scroll to spread the letters</figcaption></figure>
         </div>
       </BrandMotion>

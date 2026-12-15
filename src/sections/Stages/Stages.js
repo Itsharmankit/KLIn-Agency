@@ -27,6 +27,10 @@ const stages = [
         </div>
         <p className="specimen">Aa</p>
         <p className="measured">Outfit 500 / 400</p>
+        <div className="kit">
+          <div className="kit__icons"><span /><span /><span /></div>
+          <p className="kit__scale"><span>Display 72</span><span>Heading 32</span><span>Body 16</span></p>
+        </div>
       </div>
     ),
   },

@@ -30,7 +30,7 @@ export default function Showreel() {
           tl.fromTo(w, { yPercent: 110, opacity: 1 }, { yPercent: 0, duration: 0.6, ease: "power4.out" })
             .to(w, { yPercent: -110, duration: 0.5, ease: "power3.in" }, "+=0.6");
         });
-        tl.fromTo(q(".reel__tile"), { y: 80, rotation: (i) => (i - 1) * 8, autoAlpha: 0, scale: 1 }, { y: 0, rotation: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1, ease: "power4.out" })
+        tl.fromTo(q(".reel__tile"), { y: 80, rotation: (i) => ((i % 3) - 1) * 8, autoAlpha: 0, scale: 1 }, { y: 0, rotation: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1, ease: "power4.out" })
           .to(q(".reel__tile"), { autoAlpha: 0, scale: 0.9, duration: 0.5, stagger: 0.05, ease: "power2.in" }, "+=1.2")
           .set(q(".reel__logo"), { autoAlpha: 1, y: 0 });
         tl.eventCallback("onUpdate", () => gsap.set(q(".reel__progress span"), { scaleX: tl.progress() }));
@@ -58,7 +58,7 @@ export default function Showreel() {
   );
 
   return (
-    <figure className="board reel" ref={ref}>
+    <figure className={`board reel${playing ? "" : " is-paused"}`} ref={ref}>
       <div className="board__head">
         <span>{site.name} showreel</span>
         <button className="reel__toggle" type="button" onClick={() => ref.current.toggle()} aria-pressed={!playing}>
@@ -77,8 +77,11 @@ export default function Showreel() {
           </div>
           <div className="reel__tiles">
             <span className="reel__tile reel__tile--swatch"><span className="sw sw--accent" /><span className="sw sw--cool" /><span className="sw sw--ink" /></span>
-            <span className="reel__tile reel__tile--type">Aa</span>
+            <span className="reel__tile reel__tile--type"><span>Aa</span></span>
             <span className="reel__tile reel__tile--btn"><span className="mini mini--primary">Book a call</span></span>
+            <span className="reel__tile reel__tile--orb"><span>Motion</span></span>
+            <span className="reel__tile reel__tile--bars"><i /><i /><i /><i /></span>
+            <span className="reel__tile reel__tile--toggle"><span /></span>
           </div>
         </div>
       )}

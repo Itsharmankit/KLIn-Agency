@@ -11,3 +11,11 @@
 .footer__mail { margin-left: auto; font-size: var(--text-section); line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
 .footer__cols { width: 100%; }
 @media (max-width: 40rem) { .footer__mail { margin-left: 0; } }
+.footer__big { width: 100%; margin: var(--space-2xl) 0 0; font-size: clamp(5rem, 22vw, 18rem); font-weight: 500; line-height: 0.8; letter-spacing: -0.05em; color: var(--color-rule-2); text-align: center; user-select: none; }
+.footer { padding-bottom: 0; overflow: hidden; }
+.footer__big { margin: -0.55em 0 -0.1em; }
+.footer__big { font-size: clamp(6rem, 28vw, 23rem); text-align: right; }
+.footer__big { margin-bottom: -0.2em; }
+.footer__mail { display: inline-flex; align-items: center; }
+.footer__mail .arrow { margin: 0 0 0 0.3em; }
+.footer__mark .logo { overflow: visible; }

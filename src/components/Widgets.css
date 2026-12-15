@@ -26,11 +26,17 @@
 .orbit { position: relative; display: grid; place-items: center; width: 260px; height: 220px; font-size: var(--text-sm); color: var(--color-muted); }
 .orbit > span { position: absolute; }
 .orbit__a { top: 0; } .orbit__b { right: 0; bottom: 34px; } .orbit__c { left: 0; bottom: 34px; }
-.orbit__ring { display: grid; place-items: center; width: 160px; aspect-ratio: 1; border-radius: 50%; color: var(--color-ink); background: radial-gradient(closest-side, var(--color-paper-2) 80%, transparent 82%), conic-gradient(var(--color-yellow) 0 30%, var(--color-violet) 0 62%, var(--color-accent) 0); }
+.orbit__ring { position: relative; display: grid; place-items: center; width: 160px; aspect-ratio: 1; border-radius: 50%; color: var(--color-ink); isolation: isolate; }
+.orbit__ring::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--color-paper-2) 80%, transparent 82%), conic-gradient(var(--color-yellow) 0 30%, var(--color-violet) 0 62%, var(--color-accent) 0); animation: orbit-spin 12s linear infinite; }
+@keyframes orbit-spin { to { transform: rotate(1turn); } }
 .icons { display: grid; grid-template-columns: repeat(4, minmax(0, 64px)); gap: var(--space-sm); }
 .icons span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--color-icon); color: var(--color-icon-ink); }
 .icons svg { width: 50%; fill: currentColor; }
+.icons span { color: var(--color-white); }
 .icons span:first-child { background: var(--color-accent); color: var(--color-white); }
+.icons span:nth-child(2) { background: var(--color-blue); } .icons span:nth-child(3) { background: var(--color-violet); }
+.icons span:nth-child(4) { background: var(--color-yellow); color: var(--color-light-ink); } .icons span:nth-child(5) { background: var(--color-cool); color: var(--color-light-ink); }
+.icons span:nth-child(6) { background: var(--color-accent-hover); } .icons span:nth-child(7) { background: var(--color-blue); }
 .icons span:last-child { background: var(--color-green); color: var(--color-white); }
 .browser { display: grid; justify-items: center; gap: var(--space-md); justify-self: stretch; padding: var(--space-md); border-radius: var(--radius-pill); background: var(--color-light); color: var(--color-light-ink); }
 .browser .mini { background: var(--color-white); border-color: var(--color-light-rule); color: var(--color-light-ink); }
@@ -39,7 +45,29 @@
 .browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-light-dot); }
 .browser__h { max-width: 18ch; font-size: var(--text-lg); line-height: 1.2; }
 .browser__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); justify-self: stretch; }
-.browser__cards span { height: 56px; border-radius: 8px; background: var(--color-tint-violet); }
+.browser__cards span { display: grid; align-content: space-between; height: 56px; padding: var(--space-2xs) var(--space-xs); border-radius: 8px; background: var(--color-tint-violet); font-size: var(--text-xs); text-align: left; }
+.browser__cards b { font-weight: 500; font-size: var(--text-sm); }
 .browser__cards span:nth-child(2) { background: var(--color-tint-yellow); } .browser__cards span:nth-child(3) { background: var(--color-tint-green); }
 .code { max-width: 100%; margin: 0; padding: var(--space-lg); overflow-x: auto; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-3); font: var(--text-sm)/1.7 ui-monospace, Consolas, monospace; text-align: left; }
 .code b { font-weight: 400; color: var(--color-accent-text); } .code em { font-style: normal; color: var(--color-cool); } .code s { text-decoration: none; color: var(--color-green); }
+/* Line chart: smooth curve over a soft area. */
+.line .line__area { fill: var(--color-yellow); stroke: none; opacity: 0.12; }
+/* Live calendar */
+.cal b { font-weight: 500; color: var(--color-ink-2); }
+.cal .is-past { opacity: 0.45; }
+.cal .is-on { position: relative; }
+.cal .is-on::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--color-ink); animation: cal-ping 2s var(--ease-out) infinite; }
+@keyframes cal-ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
+/* Scroll-driven reveals where the browser supports them; elsewhere everything shows at rest. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line .line__stroke { stroke-dasharray: 1; animation: line-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .line .line__area { animation: line-fill linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+    .code code { display: block; animation: code-type steps(6, end) both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+  }
+}
+@keyframes line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes line-fill { from { opacity: 0; } to { opacity: 0.12; } }
+@keyframes code-type { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.code code::after { content: ""; display: inline-block; width: 0.55em; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: var(--color-accent); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }

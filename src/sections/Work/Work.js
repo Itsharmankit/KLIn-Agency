@@ -32,12 +32,12 @@ const projects = [
     tags: ["Motion design", "Web design"],
     visual: (
       <div className="pv pv--norrow">
-        <svg className="pv-norrow__map" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+        <svg className="pv-norrow__map" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet">
           <g className="pv-norrow__grid">
-            <path d="M0 60H400M0 130H400M0 200H400M80 0V260M180 0V260M290 0V260" />
+            <path d="M-600 60H1000M-600 130H1000M-600 200H1000M-120 -600V900M80 -600V900M180 -600V900M290 -600V900M500 -600V900" />
           </g>
-          <path className="pv-norrow__route" d="M40 220 C 90 220, 90 140, 150 140 S 220 60, 270 80 S 330 170, 360 150" />
-          <circle className="pv-norrow__stop" cx="40" cy="220" r="7" />
+          <path className="pv-norrow__route" d="M30 195 C 80 195, 95 140, 150 140 S 220 60, 270 80 S 330 170, 360 150" />
+          <circle className="pv-norrow__stop" cx="30" cy="195" r="7" />
           <circle className="pv-norrow__stop" cx="150" cy="140" r="7" />
           <circle className="pv-norrow__stop" cx="270" cy="80" r="7" />
           <circle className="pv-norrow__stop pv-norrow__stop--end" cx="360" cy="150" r="9" />

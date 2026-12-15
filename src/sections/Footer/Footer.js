@@ -1,12 +1,14 @@
+import ArrowIcon from "@/components/ArrowIcon";
 import Logo from "@/components/Logo";
 import { site, bookHref } from "@/site";
+import FooterMotion from "./Footer.motion";
 import "./Footer.css";
 
 export default function Footer() {
   return (
     <footer className="footer container">
-      <p className="footer__mark"><Logo /></p>
-      <a className="footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <FooterMotion><p className="footer__mark"><Logo /></p></FooterMotion>
+      <a className="footer__mail" href={`mailto:${site.email}`}>{site.email}<ArrowIcon /></a>
       <div className="footer__cols">
         <ul aria-label="Studio">
           <li><a href="#work">Work</a></li>
@@ -19,6 +21,7 @@ export default function Footer() {
           <li><a href={bookHref}>Book a call</a></li>
         </ul>
       </div>
+      <p className="footer__big" aria-hidden="true">studio</p>
     </footer>
   );
 }

@@ -14,24 +14,16 @@ export function BarChart({ title = "Installs", values = [58, 44, 34, 50, 92, 40,
   );
 }
 
+const CURVE = "M0 62 C 14 62, 20 46, 34 45 S 62 47, 80 38 S 100 20, 114 22 S 138 34, 152 28 S 182 12, 200 8";
+
 export function LineChart({ title = "Visit statistics", badge = "Live" }) {
   return (
     <div className="ui">
       <p className="ui__label">{title}<span className="ui__badge">{badge}</span></p>
       <svg className="line" viewBox="0 0 200 72" preserveAspectRatio="none">
-        <path d="M0 62 L28 58 L52 40 L80 41 L106 22 L134 32 L164 18 L200 8" />
+        <path className="line__area" d={`${CURVE} L200 72 L0 72 Z`} />
+        <path className="line__stroke" d={CURVE} pathLength="1" />
       </svg>
-    </div>
-  );
-}
-
-export function Calendar() {
-  return (
-    <div className="ui">
-      <p className="ui__label">Schedule</p>
-      <div className="cal">
-        {Array.from({ length: 28 }, (_, i) => <span key={i} className={i === 9 ? "is-on" : undefined}>{i + 1}</span>)}
-      </div>
     </div>
   );
 }
@@ -81,7 +73,7 @@ export function Browser() {
       <div className="browser__bar"><i /><i /><i /></div>
       <p className="browser__h">Ship your product with a brand people remember</p>
       <div className="sys-row"><span className="mini mini--primary">Start free</span><span className="mini">See demo</span></div>
-      <div className="browser__cards"><span /><span /><span /></div>
+      <div className="browser__cards"><span><b>n8n</b>Connected</span><span><b>Zapier</b>3 zaps</span><span><b>Make</b>Running</span></div>
     </div>
   );
 }
