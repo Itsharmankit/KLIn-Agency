@@ -6,9 +6,9 @@ The brand, copy and concept projects are placeholders. Swap in real details in `
 
 ## Launch video
 
-[![KLIN launch video, click to play](docs/launch-video/poster.jpg)](docs/launch-video/klin-launch.mp4)
+![KLIN launch video preview](docs/launch-video/preview.gif)
 
-A 20-second launch film made from the site's own CSS and markup ([MP4](docs/launch-video/klin-launch.mp4), 1080p).
+A 20-second launch film made from the site's own CSS and markup. The preview above is silent; [download the MP4](https://github.com/Itsharmankit/KLIn-Agency/raw/main/docs/launch-video/klin-launch.mp4) for 1080p with sound.
 
 ## Stack
 
