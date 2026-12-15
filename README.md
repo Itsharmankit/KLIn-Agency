@@ -4,6 +4,12 @@ A single-page website for KLIN, a studio that does branding, graphic design, mot
 
 The brand, copy and concept projects are placeholders. Swap in real details in `src/site.js` and the section files.
 
+## Launch video
+
+[![KLIN launch video, click to play](docs/launch-video/poster.jpg)](docs/launch-video/klin-launch.mp4)
+
+A 20-second launch film made from the site's own CSS and markup ([MP4](docs/launch-video/klin-launch.mp4), 1080p).
+
 ## Stack
 
 - [Next.js 16](https://nextjs.org) (App Router, JavaScript); the page is pre-rendered as static HTML
