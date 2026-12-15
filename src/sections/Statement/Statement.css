@@ -1,0 +1,6 @@
+/* Statement */
+.statement { padding-block: var(--section-gap); }
+.statement__text { max-width: 26ch; font-size: var(--text-section); line-height: 1.15; letter-spacing: var(--tracking-display); font-weight: 500; }
+.statement { display: grid; justify-items: center; text-align: center; }
+.statement { position: relative; isolation: isolate; }
+.statement::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(1000px, 100%); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--glow-soft), transparent); pointer-events: none; }

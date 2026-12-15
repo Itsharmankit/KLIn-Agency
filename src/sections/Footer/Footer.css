@@ -1,0 +1,13 @@
+/* Footer */
+.footer { display: flex; justify-content: space-between; gap: var(--space-2xl); padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.footer__mark { font-size: var(--text-2xl); font-weight: 500; }
+.footer__cols { display: flex; gap: var(--space-3xl); }
+.footer__cols ul { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.footer__cols a { color: var(--color-ink-2); text-decoration: none; }
+.footer__cols a:hover { color: var(--color-accent-text); }
+@media (max-width: 60rem) { .footer { flex-direction: column; } }
+.footer__mark .logo { height: 40px; }
+.footer { flex-wrap: wrap; padding-bottom: var(--space-4xl); }
+.footer__mail { margin-left: auto; font-size: var(--text-section); line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
+.footer__cols { width: 100%; }
+@media (max-width: 40rem) { .footer__mail { margin-left: 0; } }

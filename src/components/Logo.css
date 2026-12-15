@@ -1,0 +1,3 @@
+/* KLIN logo */
+.logo { display: block; width: auto; height: 1.25em; overflow: visible; }
+.logo__dot { fill: var(--color-accent); }

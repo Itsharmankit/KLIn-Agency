@@ -1,0 +1,9 @@
+/* Marquee */
+.marquee { padding-block: var(--section-gap-s); border-block: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
+.marquee__row { display: flex; gap: var(--space-2xl); margin: 0; padding: 0; list-style: none; white-space: nowrap; font-size: var(--text-section); font-weight: 500; letter-spacing: var(--tracking-display); will-change: transform; }
+.marquee__row + .marquee__row { margin-top: var(--space-md); color: var(--color-muted); }
+.marquee__row li:nth-child(3n + 1) { color: var(--color-accent); }
+.marquee { position: relative; background: var(--color-paper); }
+.marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: var(--z-raised); width: 22%; pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--color-paper) 25%, transparent); }
+.marquee::after { right: 0; background: linear-gradient(270deg, var(--color-paper) 25%, transparent); }

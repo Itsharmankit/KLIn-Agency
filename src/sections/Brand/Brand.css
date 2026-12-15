@@ -1,0 +1,20 @@
+/* Brand showcase */
+.brand { padding-block: var(--section-gap); }
+.brand__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.brand__head .lead { color: var(--color-muted); }
+.brand__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.tile { position: relative; display: grid; place-items: center; min-height: 380px; margin: 0; padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; }
+.tile figcaption { position: absolute; left: var(--space-lg); bottom: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.tile--logo { background: var(--color-accent); color: var(--color-accent-ink); }
+.tile--logo .logo { height: clamp(64px, 9vw, 120px); }
+.tile--logo .logo__dot { fill: var(--color-accent-ink); }
+.tile--logo figcaption { color: var(--color-accent-ink); }
+.tile--poster { place-items: start; align-content: center; background: var(--color-paper-3); }
+.poster__line { font-size: clamp(3rem, 7vw, 6.5rem); line-height: 0.95; font-weight: 500; letter-spacing: -0.04em; }
+.poster__line--accent { color: var(--color-accent); }
+.card { display: grid; gap: var(--space-sm); width: min(100%, 22rem); aspect-ratio: 85 / 55; align-content: space-between; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-ink); color: var(--color-paper); transform: rotate(-4deg); }
+.card .logo { height: 28px; }
+.card p { font-size: var(--text-sm); }
+.card .measured { color: var(--color-paper-2); }
+.tile--motion .logo { height: clamp(56px, 8vw, 110px); color: var(--color-ink); }
+@media (max-width: 40rem) { .brand__grid { grid-template-columns: minmax(0, 1fr); } .tile { min-height: 280px; } }

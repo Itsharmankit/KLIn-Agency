@@ -1,0 +1,2 @@
+/* Fab */
+.fab { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-sticky); display: inline-flex; gap: var(--space-md); padding: var(--space-sm) var(--space-lg); border-radius: 999px; background: var(--color-violet); color: var(--color-white); font-size: var(--text-sm); text-decoration: none; }

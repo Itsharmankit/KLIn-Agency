@@ -1,0 +1,11 @@
+/* Contact */
+.contact { padding-bottom: var(--section-gap); }
+.contact__panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; padding: var(--space-3xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.contact__text { display: grid; justify-items: start; gap: var(--space-lg); }
+.contact__panel h2 { font-size: var(--text-display); max-width: 11ch; }
+.contact__panel .lead { color: var(--color-muted); }
+.contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.contact__art { display: grid; gap: var(--space-md); }
+@media (max-width: 60rem) { .contact__panel { padding: var(--space-2xl) var(--space-lg); } }
+@media (max-width: 60rem) { .contact__panel { grid-template-columns: minmax(0, 1fr); padding: var(--space-2xl) var(--space-lg); } }
+.contact__panel { position: relative; background: radial-gradient(70% 90% at 80% 100%, var(--glow-soft), transparent 70%), var(--color-paper-2); }

@@ -1,0 +1,32 @@
+/* Hallmark · shape: Workbench · genre: modern-minimal · theme: Console (deal 2/3, seed dark-charcoal-signal-yellow-2382·e1c90bc4·2026-12-14·r0) · job: book · draw: f9f34d
+ * hero: Poster · nav: banner over a retracting bar · footer: index columns · imagery: the product · signature: design artefacts drifting around the headline, then the onboarding board growing in · console: outcrowd colourway (#080808, orange, blue, white glows)
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: R, no real work or proof yet; slots left for it, nothing invented */
+/* waive: theme surfaces (Console has no glow) · reason: user asked for outcrowd's colours and lighting */
+/* waive: theme motion (Console keeps still) · reason: user asked for outcrowd's scroll animation; all of it sits behind prefers-reduced-motion */
+@import url("./tokens.css");
+@import url("./base.css");
+
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-rule); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-hover); }
+.btn--sm { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); border-radius: 10px; }
+
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+.measured { font-family: var(--font-outlier); font-size: var(--text-sm); font-variant-numeric: tabular-nums slashed-zero; color: var(--color-cool); }
+.wire { min-height: 56px; border-radius: var(--radius-pill); background: var(--color-rule); }
+.wire--bar { min-height: 20px; width: 60%; }
+.wire--hero { min-height: 140px; background: var(--color-rule-2); }
+.wire-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-sm); }
+[data-reveal] { line-height: 1.15; }
+.pill { justify-self: center; padding: var(--space-2xs) var(--space-md); border-radius: 999px; background: var(--color-pill); font-size: var(--text-sm); }
+.section-head { display: grid; justify-items: center; gap: var(--space-lg); margin-bottom: var(--space-2xl); text-align: center; }
+
+/* Wrapper each section's motion module renders: adds no box. */
+.motion-scope { display: contents; }
